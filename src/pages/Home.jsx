@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Crosshair, Cpu, Wind, Zap, ArrowUpRight, Activity, Map, ChevronLeft, ChevronRight, Mail, Phone, Send, MapPin } from 'lucide-react';
 import * as THREE from 'three';
 import aboutPilotImage from '../assets/Gemini_Generated_Image_a5upz4a5upz4a5up.png';
+import cursor24 from '../assets/cursor-24.png';
+import cursor12 from '../assets/cursor-12.png';
 import resumePdf from '../assets/resume.pdf';
 
 // --- MATH UTILS ---
@@ -22,7 +24,8 @@ const styles = `
     font-family: 'Space Grotesk', sans-serif;
     margin: 0; padding: 0;
     overflow-x: hidden;
-    cursor: none;
+    /* Hotspots set to arrow tip so cursor doesn't appear cut off at edges */
+    cursor: url(${cursor24}) 22 9, url(${cursor12}) 11 4, auto;
     scroll-behavior: smooth;
   }
 
@@ -1217,7 +1220,6 @@ export default function Home() {
   return (
     <div className="bg-zinc-50 min-h-screen text-zinc-900 selection:bg-[#ff1801] selection:text-white font-sans relative tech-grid">
       <style>{styles}</style>
-      <CustomCursor />
       <div className="noise-overlay" />
 
       {introPhase === 'lights' && <CinematicLightsOut onComplete={() => setIntroPhase('done')} />}
