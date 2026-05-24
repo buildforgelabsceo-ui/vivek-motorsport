@@ -1,0 +1,15 @@
+runtime: nodejs20
+env: standard
+
+handlers:
+  # Serve all static files with their explicit extensions
+  - url: /(.*\..+)$
+    static_files: dist/\1
+    upload: dist/(.*\..+)$
+    secure: always
+
+  # Catch all handler to serve index.html for client-side routing
+  - url: /.*
+    static_files: dist/index.html
+    upload: dist/index.html
+    secure: always
